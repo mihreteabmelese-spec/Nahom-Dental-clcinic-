@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #0F172A; /* Deep Navy */
+  --color-primary-light: #1E293B;
+  --color-secondary: #1D9BF0; /* Medical Blue */
+  --color-secondary-light: #38BDF8;
+  --color-accent: #60A5FA; /* Sky Blue */
+  --color-surface: #ffffff;
+  --color-background: #F8FAFC;
+  
+  --font-sans: "Plus Jakarta Sans", "Manrope", "Inter", sans-serif;
+  --font-serif: "Playfair Display", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  
+  body {
+    font-family: var(--font-sans);
+    background-color: #F8FAFC;
+    color: #0F172A;
+    overflow-x: hidden;
+  }
+
+  img {
+    content-visibility: auto;
+  }
+}
+
+/* GPU Hardware Acceleration for ultra-smooth 60fps animations */
+.gpu-accelerated {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Reduced Motion Override for Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Luxury Gradient & Shadow Utilities */
+.text-gradient-brand {
+  background: linear-gradient(135deg, #1D9BF0 0%, #3B82F6 50%, #60A5FA 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-brand-gradient {
+  background: linear-gradient(135deg, #1D9BF0 0%, #2563EB 50%, #3B82F6 100%);
+}
+
+.bg-brand-gradient-hover {
+  transition: all 0.3s ease;
+}
+.bg-brand-gradient-hover:hover {
+  background: linear-gradient(135deg, #1E40AF 0%, #1D9BF0 50%, #2563EB 100%);
+  box-shadow: 0 10px 30px rgba(29, 155, 240, 0.35);
+}
+
+.bg-icon-gradient {
+  background: linear-gradient(135deg, #1D9BF0 0%, #60A5FA 100%);
+}
+
+.card-luxury {
+  background: #FFFFFF;
+  border-radius: 24px;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 10px 35px rgba(15, 23, 42, 0.05);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-luxury:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 45px rgba(29, 155, 240, 0.16);
+  border-color: rgba(29, 155, 240, 0.35);
+}
+
+.dark .card-luxury {
+  background: #0F172A;
+  border-color: rgba(30, 41, 59, 0.8);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+}
+
+.dark .card-luxury:hover {
+  box-shadow: 0 20px 45px rgba(29, 155, 240, 0.25);
+  border-color: rgba(29, 155, 240, 0.5);
+}
+
+/* Ambient glow blobs */
+.ambient-glow-blue {
+  background: radial-gradient(circle, rgba(29, 155, 240, 0.12) 0%, rgba(96, 165, 250, 0) 70%);
+}
+
+.ambient-glow-dark {
+  background: radial-gradient(circle, rgba(29, 155, 240, 0.18) 0%, rgba(15, 23, 42, 0) 70%);
+}
+
+

@@ -1,0 +1,6 @@
+{
+  "name": "Nahom Dental Clinic",
+  "description": "Premium multi-location dental clinic website with online booking and Telegram integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
